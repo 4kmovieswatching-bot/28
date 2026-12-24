@@ -1,0 +1,142 @@
+/*
+  Tailwind for the city explorer pages only.
+  - Preflight (Tailwind's global reset) is turned OFF in tailwind.config.js so the rest of the site is not restyled.
+  - Every Tailwind class is scoped under .explorer-root (the "important" option), so it cannot leak out.
+*/
+@tailwind base;
+@tailwind utilities;
+
+/*
+  Scoped reset. Tailwind's own reset (preflight) is off so the rest of the site keeps its styles,
+  so the few element styles from the site's globals.css that would leak into this page are
+  neutralised here, only inside .explorer-root. Tailwind classes always win over these rules.
+*/
+.explorer-root {
+  line-height: 1.5;
+}
+.explorer-root *,
+.explorer-root *::before,
+.explorer-root *::after {
+  box-sizing: border-box;
+  /* Tailwind's border classes need a border style; preflight would normally set it. */
+  border-width: 0;
+  border-style: solid;
+}
+.explorer-root a {
+  color: inherit;
+  text-decoration: none;
+}
+.explorer-root button {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: none;
+}
+.explorer-root button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.explorer-root h1,
+.explorer-root h2,
+.explorer-root h3,
+.explorer-root h4,
+.explorer-root p,
+.explorer-root ul,
+.explorer-root ol,
+.explorer-root figure {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.explorer-root ul,
+.explorer-root ol {
+  list-style: none;
+}
+.explorer-root label {
+  display: block;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.explorer-root label input,
+.explorer-root label select {
+  margin-top: 0;
+}
+.explorer-root input,
+.explorer-root select {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid rgba(27, 58, 122, 0.25);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  width: 100%;
+}
+.explorer-root input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+}
+.explorer-root footer {
+  background: none;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.explorer-root footer ul {
+  display: block;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+.explorer-root img {
+  max-width: 100%;
+}
+/* The site's own scroll offset would double up with this page's sticky bars. */
+html:has(.explorer-root) {
+  scroll-padding-top: 0;
+}
+
+/* ---------- print / "Save as PDF" ---------- */
+@media print {
+  .explorer-root {
+    background: #fff !important;
+  }
+  .explorer-root [class*='sticky'] {
+    position: static !important;
+  }
+  /* "Download PDF Itinerary" leaves the budget out; "Download PDF with Budget" keeps it. */
+  .explorer-root[data-print='itinerary'] [data-print-budget] {
+    display: none !important;
+  }
+  .explorer-root a[href]::after {
+    content: none !important;
+  }
+  .explorer-root article,
+  .explorer-root section {
+    break-inside: avoid-page;
+  }
+  .explorer-root h2,
+  .explorer-root h3 {
+    break-after: avoid;
+  }
+  @page {
+    margin: 12mm;
+  }
+}
+
+/* Show only this page's own header and footer here (the site's header is hidden on this page; the site's own footer with the monuments banner is shown). */
+body:has(.explorer-root) > header.nav,
+body:has(.explorer-root) .top { display: none; }
+
+/* No white gap between this page's cream background and the site's footer banner. */
+body:has(.explorer-root) > footer { margin-top: 0 !important; }
